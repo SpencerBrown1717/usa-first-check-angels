@@ -16,3 +16,6 @@ Result: 800 rows = 663 tier A + 137 tier B. Email enrichment pass (one web searc
 
 
 Enrichment pass 2 (Dec 3): per-row AngelMatch profile fetch for sectors, stages, portfolio companies. 18 rows had a profile location that did not match the row (same-name collision): enrichment withheld and tier set to B. Bay Area repo re-checked: 0 overlap.
+
+
+Email enrichment pass 3 (Dec 3, 3:20 PM): per-person web search for their own site / fund team page, then direct fetch of those pages (+/contact, /about). Accepted only if the page names the person and the address local part contains their first or last name. Result: 384 of 800 rows have an email (91 email_verified_own_site, 293 email_third_party_unverified, labeled with source URL), 416 none found. 25 rows show a different second address in notes as alt_email_seen (not substituted). Phones: still 0 published found. warm_intro_* columns preserved as pulled from the repo at 3:23 PM.
