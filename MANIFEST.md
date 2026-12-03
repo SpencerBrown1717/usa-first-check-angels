@@ -13,3 +13,6 @@ Drops (counts):
 - not yet deduped against `bay-area-first-check-angels` (no files pushed there yet at build time); Bay Area residents are excluded by location instead. Recheck before each push.
 
 Result: 800 rows = 663 tier A + 137 tier B. Email enrichment pass (one web search per row, address must appear on a page that names the person and its local part must contain the first or last name): 62 email_verified_own_site, 270 email_third_party_unverified, 61 candidates dropped because the only source was a people-search site (ContactOut, InstantCheckmate etc). 468 rows have no email. Phones: 0 published found.
+
+
+Enrichment pass 2 (Dec 3): per-row AngelMatch profile fetch for sectors, stages, portfolio companies. 18 rows had a profile location that did not match the row (same-name collision): enrichment withheld and tier set to B. Bay Area repo re-checked: 0 overlap.
