@@ -1,0 +1,15 @@
+# MANIFEST (Dec 3 2026)
+
+Source pool: AngelMatch public investor listings (angelmatch.io/investors/by-stage/pre-seed/<state>), ~4,255 pre-seed rows nationwide, filtered to type Angel/Individual, country US, city outside the SF Bay Area: 2,112 candidates; 1,937 with a usable full name and city.
+LinkedIn: one search per candidate (name + city + state + angel investor), result accepted only if the profile title contains first and last name.
+
+Drops (counts):
+- no LinkedIn match found: 128
+- LinkedIn profile outside US: 24
+- LinkedIn location is Bay Area: 19 (belongs to the Bay Area list)
+- already delivered in other repos by LinkedIn slug: 37
+- already delivered in other repos by exact name: 11
+- duplicate within this list: 3
+- not yet deduped against `bay-area-first-check-angels` (no files pushed there yet at build time); Bay Area residents are excluded by location instead. Recheck before each push.
+
+Result: 800 rows = 663 tier A + 137 tier B. Emails 0 verified, phones 0 (nothing published found yet; enrichment pass pending).
