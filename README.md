@@ -1,11 +1,11 @@
 # usa-first-check-angels
 
-USA-wide angel investors (individuals, based anywhere in the US except the San Francisco Bay Area) who are listed as pre-seed angels. Private repo. Target 800 people. No outreach has been sent to anyone on this list.
+USA-wide angel investors (individuals, based anywhere in the US except the San Francisco Bay Area) who are listed as pre-seed angels. Private repo. 800 people from AngelMatch (parts 01-08) plus 271 from NFX Signal (parts 09-11, Dec 4). No outreach has been sent to anyone on this list.
 
 Bay Area people are excluded on purpose: they belong to `bay-area-first-check-angels`. This list is also deduped by LinkedIn slug and exact name against `angel-investors`, `early-investors-bay-area`, `early-investors-europe`, `early-investors-asia`, `lead-round-investors`, `funded-founders-orion` and `funded-founders-katmai`.
 
 ## Files
-`usa_first_check_angels_2026-12-03_partNN.csv` (100 rows each), `MANIFEST.md` (sources, drops, counts).
+`usa_first_check_angels_2026-12-03_partNN.csv` (parts 01-08, AngelMatch source) and `usa_first_check_angels_2026-12-04_partNN.csv` (parts 09-11, NFX Signal source; 100 rows each, last 71), `MANIFEST.md` (sources, drops, counts).
 
 ## Columns
 | column | meaning |
@@ -27,3 +27,8 @@ Bay Area people are excluded on purpose: they belong to `bay-area-first-check-an
 - "First-check angel" rests on the AngelMatch classification (Angel/Individual plus Pre-Seed stage) and the LinkedIn text. It is not a confirmation that each person will answer or write a first check.
 - LinkedIn identity is matched by name, location and headline from a search result, not by a person confirming it. Tier B rows are the least certain.
 - Most angels do not publish an email or phone. Blank is the honest value.
+
+
+
+## Parts 09-11 (NFX Signal, Dec 4)
+Source is each person's public signal.nfx.com profile page (URL in `angel_source_profile`). LinkedIn URL, roles, check size, location and sector tags come from that profile, so the LinkedIn match is the one Signal lists, not a search guess. Tiers: `A_core_angel_signal` = Angel role plus an investor keyword in the Signal headline; `B_broader_us_angel` = other Angel/Scout/Solo roles. Stages and portfolio are blank (Signal does not list them in this view). Emails and phones are blank (`none_published_found`); not yet enriched. Check size is source-listed, not verified.
