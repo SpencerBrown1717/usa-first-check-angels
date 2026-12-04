@@ -1,11 +1,11 @@
 # usa-first-check-angels
 
-USA-wide angel investors (individuals, based anywhere in the US except the San Francisco Bay Area) who are listed as pre-seed angels. Private repo. 800 people from AngelMatch (parts 01-08) plus 271 from NFX Signal (parts 09-11, Dec 4). No outreach has been sent to anyone on this list.
+USA-wide angel investors (individuals, based anywhere in the US except the San Francisco Bay Area) who are listed as pre-seed angels. Private repo. 800 people from AngelMatch (parts 01-08) plus 283 from NFX Signal (parts 09-12, Dec 4). No outreach has been sent to anyone on this list.
 
 Bay Area people are excluded on purpose: they belong to `bay-area-first-check-angels`. This list is also deduped by LinkedIn slug and exact name against `angel-investors`, `early-investors-bay-area`, `early-investors-europe`, `early-investors-asia`, `lead-round-investors`, `funded-founders-orion` and `funded-founders-katmai`.
 
 ## Files
-`usa_first_check_angels_2026-12-03_partNN.csv` (parts 01-08, AngelMatch source) and `usa_first_check_angels_2026-12-04_partNN.csv` (parts 09-11, NFX Signal source; 100 rows each, last 71), `MANIFEST.md` (sources, drops, counts).
+`usa_first_check_angels_2026-12-03_partNN.csv` (parts 01-08, AngelMatch source) and `usa_first_check_angels_2026-12-04_partNN.csv` (parts 09-12, NFX Signal source; 100 rows each for 09-10, 71 for 11, 12 for 12), `MANIFEST.md` (sources, drops, counts).
 
 ## Columns
 | column | meaning |
@@ -32,3 +32,6 @@ Bay Area people are excluded on purpose: they belong to `bay-area-first-check-an
 
 ## Parts 09-11 (NFX Signal, Dec 4)
 Source is each person's public signal.nfx.com profile page (URL in `angel_source_profile`). LinkedIn URL, roles, check size, location and sector tags come from that profile, so the LinkedIn match is the one Signal lists, not a search guess. Tiers: `A_core_angel_signal` = Angel role plus an investor keyword in the Signal headline; `B_broader_us_angel` = other Angel/Scout/Solo roles. Stages and portfolio are blank (Signal does not list them in this view). Emails were enriched afterward from web search results: 108 of 271 rows have an email (30 `email_verified_own_site`, 78 `email_third_party_unverified` with the source URL; people-search sites excluded, no pattern guesses, ambiguous cases dropped). The other 163 stay `none_published_found`. Phones are blank. Check size is source-listed, not verified.
+
+## Part 12 (NFX Signal shared parts 002-003, Dec 4)
+Same standard as parts 09-11, sourced from the shared `nfx_shared/profiles_part002.jsonl` + `profiles_part003.jsonl` dumps (960 profiles) in `angel-investors`. 188 angel-tagged; drops: 105 no US-state location, 29 Bay Area, 9 no LinkedIn, 18 duplicate LinkedIn slug, 15 duplicate name (against this repo plus the 7 shared dedupe lists and the funded-founders repos). Net new: 12 rows (9 tier A, 3 tier B), ranks 1072-1083. Emails: 7 of 12 found published (2 `email_verified_own_site`, 5 `email_third_party_unverified` with source URL; people-search/data-broker sources excluded, no pattern guesses, conflicting addresses dropped or noted as alt). 1 published phone (press-release contact, labeled). Repo total: 1,083 rows.
