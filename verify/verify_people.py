@@ -129,6 +129,7 @@ class Fetcher:
         self.cache = {}
         self.lock = threading.Lock()
         self.hosts = {}
+        self.dead = set()  # hosts that stalled or refused connections; skip their other pages
         self.s = requests.Session()
         self.s.headers.update({"User-Agent": UA, "Accept-Language": "en-US,en;q=0.9"})
 
@@ -146,14 +147,45 @@ class Fetcher:
         out = (None, None)
         with self._sem(url):
             h = urlparse(url).netloc
+            if h in self.dead:
+                self.cache[url] = ("host unreachable earlier in this run", None)
+                return self.cache[url]
             if h in SLOW_HOSTS:
                 time.sleep(SLOW_HOSTS[h])
             for attempt in range(5 if h in SLOW_HOSTS else 2):  # fail fast on dead hosts
                 try:
-                    r = self.s.get(url, timeout=20, allow_redirects=True)
-                    if "charset" not in r.headers.get("Content-Type", "").lower():
-                        r.encoding = "utf-8"  # many sites omit charset; latin-1 default garbles names
-                    out = (r.status_code, r.text if r.status_code < 400 else None)
+                    box = {}
+
+                    def _go():
+                        try:
+                            r = self.s.get(url, timeout=(10, 20), allow_redirects=True, stream=True)
+                            ct = r.headers.get("Content-Type", "").lower()
+                            buf, t0 = b"", time.time()
+                            if r.status_code < 400 and ("html" in ct or "text" in ct or "json" in ct or not ct):
+                                for chunk in r.iter_content(65536):  # cap size and time
+                                    buf += chunk
+                                    if len(buf) > 4_000_000 or time.time() - t0 > 40:
+                                        break
+                            r.close()
+                            box["r"] = (r, ct, buf)
+                        except Exception as e:
+                            box["e"] = e
+
+                    import threading
+                    th = threading.Thread(target=_go, daemon=True)
+                    th.start()
+                    th.join(60)  # a server can stall a TLS handshake or trickle bytes past every socket timeout
+                    if "e" in box:
+                        raise box["e"]
+                    if "r" not in box:
+                        raise TimeoutError("no complete response in 60s")
+                    r, ct, buf = box["r"]
+                    enc = r.encoding if "charset" in ct and r.encoding else "utf-8"  # latin-1 default garbles names
+                    try:
+                        txt = buf.decode(enc, errors="replace")
+                    except LookupError:
+                        txt = buf.decode("utf-8", errors="replace")
+                    out = (r.status_code, txt if r.status_code < 400 else None)
                     if r.status_code == 429 or r.status_code >= 500:
                         ra = r.headers.get("Retry-After", "")
                         time.sleep(int(ra) if ra.isdigit() and int(ra) < 60 else 4 * 2 ** attempt)
@@ -161,6 +193,9 @@ class Fetcher:
                     break
                 except Exception as e:
                     out = (str(e)[:80], None)
+                    if h not in SLOW_HOSTS and (isinstance(e, TimeoutError) or "Max retries" in str(e) or "timed out" in str(e)):
+                        self.dead.add(h)
+                        break
                     time.sleep(3 * (attempt + 1))
         self.cache[url] = out
         return out
