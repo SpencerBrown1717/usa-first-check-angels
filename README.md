@@ -1,11 +1,11 @@
 # usa-first-check-angels
 
-USA-wide angel investors (individuals, based anywhere in the US except the San Francisco Bay Area) who are listed as pre-seed angels. Private repo. 800 people from AngelMatch (parts 01-08) plus 283 from NFX Signal (parts 09-12, Dec 4). No outreach has been sent to anyone on this list.
+USA-wide angel investors (individuals, based anywhere in the US except the San Francisco Bay Area) who are listed as pre-seed angels. Private repo. 800 people from AngelMatch (parts 01-08) plus 301 from NFX Signal (parts 09-13, Dec 4). No outreach has been sent to anyone on this list.
 
 Bay Area people are excluded on purpose: they belong to `bay-area-first-check-angels`. This list is also deduped by LinkedIn slug and exact name against `angel-investors`, `early-investors-bay-area`, `early-investors-europe`, `early-investors-asia`, `lead-round-investors`, `funded-founders-orion` and `funded-founders-katmai`.
 
 ## Files
-`usa_first_check_angels_2026-12-03_partNN.csv` (parts 01-08, AngelMatch source) and `usa_first_check_angels_2026-12-04_partNN.csv` (parts 09-12, NFX Signal source; 100 rows each for 09-10, 71 for 11, 12 for 12), `MANIFEST.md` (sources, drops, counts).
+`usa_first_check_angels_2026-12-03_partNN.csv` (parts 01-08, AngelMatch source) and `usa_first_check_angels_2026-12-04_partNN.csv` (parts 09-13, NFX Signal source; 100 rows each for 09-10, 71 for 11, 12 for 12, 18 for 13), `MANIFEST.md` (sources, drops, counts).
 
 ## Columns
 | column | meaning |
@@ -35,3 +35,6 @@ Source is each person's public signal.nfx.com profile page (URL in `angel_source
 
 ## Part 12 (NFX Signal shared parts 002-003, Dec 4)
 Same standard as parts 09-11, sourced from the shared `nfx_shared/profiles_part002.jsonl` + `profiles_part003.jsonl` dumps (960 profiles) in `angel-investors`. 188 angel-tagged; drops: 105 no US-state location, 29 Bay Area, 9 no LinkedIn, 18 duplicate LinkedIn slug, 15 duplicate name (against this repo plus the 7 shared dedupe lists and the funded-founders repos). Net new: 12 rows (9 tier A, 3 tier B), ranks 1072-1083. Emails: 7 of 12 found published (2 `email_verified_own_site`, 5 `email_third_party_unverified` with source URL; people-search/data-broker sources excluded, no pattern guesses, conflicting addresses dropped or noted as alt). 1 published phone (press-release contact, labeled). Repo total: 1,083 rows.
+
+## Part 13 (NFX Signal shared part 004, Dec 4)
+Same standard as parts 09-12, from `nfx_shared/profiles_part004.jsonl` (480 profiles). 98 angel-tagged; drops: 47 no US-state location, 11 Bay Area, 10 no LinkedIn, 10 duplicate LinkedIn slug, 1 duplicate name (against this repo plus the 7 shared dedupe lists and the funded-founders repos), 1 additional Bay Area drop (Stanford, CA). Net new: 18 rows (12 tier A, 6 tier B), ranks 1084-1101. Emails: 9 of 18 published (3 `email_verified_own_site`, 6 `email_third_party_unverified` with source URL; people-search/data-broker/directory sources excluded, no pattern guesses, conflicts dropped or noted as alt). Phones: none published. Repo total: 1,101 rows.
