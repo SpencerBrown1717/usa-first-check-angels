@@ -130,6 +130,7 @@ class Fetcher:
         self.lock = threading.Lock()
         self.hosts = {}
         self.dead = set()  # hosts that stalled or refused connections; skip their other pages
+        self.slow = set()  # hosts with a page over 25s; their guessed team pages are skipped
         self.s = requests.Session()
         self.s.headers.update({"User-Agent": UA, "Accept-Language": "en-US,en;q=0.9"})
 
@@ -150,8 +151,12 @@ class Fetcher:
             if h in self.dead:
                 self.cache[url] = ("host unreachable earlier in this run", None)
                 return self.cache[url]
+            if h in self.slow and urlparse(url).path.strip("/") in {t.strip("/") for t in TEAM_PATHS}:
+                self.cache[url] = ("host too slow earlier in this run", None)
+                return self.cache[url]
             if h in SLOW_HOSTS:
                 time.sleep(SLOW_HOSTS[h])
+            t_start = time.time()
             for attempt in range(5 if h in SLOW_HOSTS else 2):  # fail fast on dead hosts
                 try:
                     box = {}
@@ -197,6 +202,8 @@ class Fetcher:
                         self.dead.add(h)
                         break
                     time.sleep(3 * (attempt + 1))
+            if h not in SLOW_HOSTS and time.time() - t_start > 25:
+                self.slow.add(h)
         self.cache[url] = out
         return out
 
@@ -436,7 +443,7 @@ def main():
         os.replace(tmp, cache_path)
 
     # work in chunks and checkpoint the cache, so an interrupted run resumes where it stopped
-    CHUNK = 150
+    CHUNK = int(os.environ.get("VERIFY_CHUNK", "150"))  # bigger chunks with more workers suit long lists
     for i in range(0, len(todo), CHUNK):
         part = todo[i:i + CHUNK]
         srcs = sorted({u for r in part for u, _ in P["sources"](r) if u and u.startswith("http")} |
