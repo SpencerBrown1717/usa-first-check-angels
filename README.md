@@ -1,11 +1,11 @@
 # usa-first-check-angels
 
-USA-wide angel investors (individuals, based anywhere in the US except the San Francisco Bay Area) who are listed as pre-seed angels. Private repo. 800 people from AngelMatch (parts 01-08) plus 378 from NFX Signal (parts 09-17, 19, Dec 4), plus 18 from published angel lists (part 18, Dec 4), plus 19 from angel group leadership rosters (part 20, Dec 4). No outreach has been sent to anyone on this list.
+USA-wide angel investors (individuals, based anywhere in the US except the San Francisco Bay Area) who are listed as pre-seed angels. Private repo. 800 people from AngelMatch (parts 01-08) plus 444 from NFX Signal (parts 09-17, 19, 21, 23, 25), plus 18 from published angel lists (part 18), plus 44 from angel group leadership rosters (parts 20, 22, 24). No outreach has been sent to anyone on this list.
 
 Bay Area people are excluded on purpose: they belong to `bay-area-first-check-angels`. This list is also deduped by LinkedIn slug and exact name against `angel-investors`, `early-investors-bay-area`, `early-investors-europe`, `early-investors-asia`, `lead-round-investors`, `funded-founders-orion` and `funded-founders-katmai`.
 
 ## Files
-`usa_first_check_angels_2026-12-03_partNN.csv` (parts 01-08, AngelMatch source) and `usa_first_check_angels_2026-12-04_partNN.csv` (parts 09-17, NFX Signal source; 100 rows each for 09-10, 71 for 11, 12 for 12, 18 for 13, 13 for 14, 18 for 15, 16 for 16, 14 for 17), `MANIFEST.md` (sources, drops, counts).
+`usa_first_check_angels_2026-12-03_partNN.csv` (parts 01-08, AngelMatch source) and `usa_first_check_angels_2026-12-04_partNN.csv` (parts 09-17, NFX Signal source; 100 rows each for 09-10, 71 for 11, 12 for 12, 18 for 13, 13 for 14, 18 for 15, 16 for 16, 14 for 17; 22 for 21, 17 for 23, 7 for 25), `MANIFEST.md` (sources, drops, counts).
 
 ## Columns
 | column | meaning |
@@ -71,3 +71,6 @@ Second widened-source batch. Sources: Houston Angel Network leadership roster (1
 
 ## Part 24 (Golden Seeds chapter chairs, Dec 5)
 15 rows, ranks 1265-1279. Official roster: https://www.goldenseeds.com/chapters-reach. LinkedIn identity and location grounded in name + Golden Seeds + location search results, not guessed URLs; direct LinkedIn fetches did not return content. Metro-area locations preserved. Linda Singh is listed in Minneapolis, not assumed Chicago from chapter role. Rachel Stuve held because initial search did not return an identified LinkedIn profile. All tier A by explicit angel-network leadership, not independent proof of personal first-check activity. One published email: Loretta McCarthy, historical 2017 Angel Capital Association-hosted press release, third-party unverified, with alternate Redbud address noted. No personal phones. Other masked broker addresses and generic group contacts excluded. Fresh sibling and current funded-founder CSV overlap checks completed before commit. Repo total: 1,279 rows.
+
+## Part 25 (NFX Signal shared part014, Dec 5)
+Same standard, from `nfx_shared/profiles_part014.jsonl` (480 raw profiles). 79 angel-tagged; drops: 401 not angel, 4 no LinkedIn, 44 no US-state location, 15 Bay Area, 9 duplicate slug, 0 duplicate name. Net new: 7 rows (5 tier A, 2 tier B - Sam Nazarian "Chairman and CEO at sbe Lifestyle Hospitality" and Ian Borthwick "Founder at Leveraged Media": angel listed but no investor keyword in headline), ranks 1280-1286. Funded-founders overlap re-check: 0 hits across 28 Orion and 47 Katmai root CSVs. Emails: 0 of 7 published; generic firm contacts (diamandis.com info@/press@/assistant, sbe hello@, Burnt Island connect@, Venture Forum Operations@) excluded as non-personal. Phones: none published. Signal pages read with 8+ second spacing. Repo total: 1,286 rows.
