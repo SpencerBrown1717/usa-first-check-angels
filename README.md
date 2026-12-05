@@ -1,6 +1,6 @@
 # usa-first-check-angels
 
-USA-wide angel investors (individuals, based anywhere in the US except the San Francisco Bay Area) who are listed as pre-seed angels. Private repo. 800 people from AngelMatch (parts 01-08) plus 378 from NFX Signal (parts 09-17, 19, Dec 4), plus 18 from published angel lists (part 18, Dec 4). No outreach has been sent to anyone on this list.
+USA-wide angel investors (individuals, based anywhere in the US except the San Francisco Bay Area) who are listed as pre-seed angels. Private repo. 800 people from AngelMatch (parts 01-08) plus 378 from NFX Signal (parts 09-17, 19, Dec 4), plus 18 from published angel lists (part 18, Dec 4), plus 19 from angel group leadership rosters (part 20, Dec 4). No outreach has been sent to anyone on this list.
 
 Bay Area people are excluded on purpose: they belong to `bay-area-first-check-angels`. This list is also deduped by LinkedIn slug and exact name against `angel-investors`, `early-investors-bay-area`, `early-investors-europe`, `early-investors-asia`, `lead-round-investors`, `funded-founders-orion` and `funded-founders-katmai`.
 
@@ -56,3 +56,6 @@ First non-Signal batch under the widened-source directive. Sources: turbofund.io
 
 ## Part 19 (NFX Signal shared part 010, Dec 4)
 Same standard, from `nfx_shared/profiles_part010.jsonl` (480 profiles). 141 angel-tagged; drops: 73 no US-state location, 33 Bay Area, 9 no/bad LinkedIn, 10 duplicate slug/name. Net new: 16 rows (11 tier A, 5 tier B), ranks 1181-1196. Emails: 5 of 16 published (2 `email_verified_own_site`, 3 `email_third_party_unverified` with source URL). Phones: 1 published (Kinsella, press-release contact line naming him). Repo total: 1,196 rows.
+
+## Part 20 (angel group leadership rosters, Dec 4)
+Second widened-source batch. Sources: Houston Angel Network leadership roster (18 named with LinkedIn links) and Launchpad Venture Group team page (14 named with LinkedIn links; 3 operations staff excluded as non-investors). Drops: 9 duplicate slug vs repo parts 01-19 and nfx_shared/dedupe lists (most of Launchpad already in sibling repos), 0 funded-founders overlap. Net new: 19 rows (all tier A; angel-group leadership), ranks 1197-1215. LinkedIn basis: link printed on the roster page. Emails: 8 of 19 published (4 `email_verified_own_site`, 4 `email_third_party_unverified`). Phones: 4 published with per-person naming. Repo total: 1,215 rows.
