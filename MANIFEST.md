@@ -1,4 +1,4 @@
-# MANIFEST (Dec 3 2026)
+# MANIFEST (updated Dec 5, 2026)
 
 Source pool: AngelMatch public investor listings (angelmatch.io/investors/by-stage/pre-seed/<state>), ~4,255 pre-seed rows nationwide, filtered to type Angel/Individual, country US, city outside the SF Bay Area: 2,112 candidates; 1,937 with a usable full name and city.
 LinkedIn: one search per candidate (name + city + state + angel investor), result accepted only if the profile title contains first and last name.
@@ -10,7 +10,7 @@ Drops (counts):
 - already delivered in other repos by LinkedIn slug: 37
 - already delivered in other repos by exact name: 11
 - duplicate within this list: 3
-- not yet deduped against `bay-area-first-check-angels` (no files pushed there yet at build time); Bay Area residents are excluded by location instead. Recheck before each push.
+- Current dedupe: LinkedIn slug and exact name checked against fresh Bay/USA/other sibling dedupe lists before each added batch; funded-founders Orion and Katmai current root CSVs checked separately. Historical initial-build counts below are retained.
 
 Result: 800 rows = 663 tier A + 137 tier B. Email enrichment pass (one web search per row, address must appear on a page that names the person and its local part must contain the first or last name): 62 email_verified_own_site, 270 email_third_party_unverified, 61 candidates dropped because the only source was a people-search site (ContactOut, InstantCheckmate etc). 468 rows have no email. Phones: 0 published found.
 
@@ -47,3 +47,6 @@ Part 20 (Dec 4, angel group leadership rosters, widened-source directive): sourc
 
 ## Part 21 (NFX Signal shared part012, Dec 5)
 480 raw profiles, 121 angel-tagged. Drops: 359 not angel, 16 no LinkedIn, 57 no US-state location, 19 Bay Area, 5 duplicate slug, 2 duplicate name. Net new: 22 rows, ranks 1216-1237 (13 tier A, 9 tier B). Fresh sibling dedupe and funded-founders overlap checks completed; 0 funded-founders hits across 25 Orion and 39 Katmai root CSV files. Part011 previously yielded 0 net-new after refreshed sibling dedupe. Emails: 5 published, all email_third_party_unverified under the domain-based tier definition; no phone retained. Flucas via FundraisingFox, Curran via Mindmaps, Giugno via PRNewswire, Weinstein via his Argus Innovation site with matching LinkedIn slug, Hiremath via his own site (Cloudflare-encoded Gmail). Personal Gmail addresses on a different site domain stay third-party tier under the schema. Ben Broad's LinkedIn search excerpt showed an address but source-page retrieval failed, so omitted. All Signal source pages re-read at 8+ second spacing; Prativa Joshi's newer Highmark Ventures headline replaces older shared-dump text. Check ranges may describe affiliated funds, not personal angel checks. Source-listed locations can be stale; Omer Bese's newer personal resume lists Los Angeles, not Signal's New York, noted in row. Repo total: 1,237 rows.
+
+## Part 22 (Alliance of Angels and Chicago Booth rosters, Dec 5)
+10 net-new rows, ranks 1238-1247, all tier A by explicit angel-group leadership. Sources: https://www.allianceofangels.com/leadership and https://boothangelschicago.com/team/. LinkedIn links are printed on source rosters. Locations grounded separately in named biographies/directories, cited in row notes; metro-area locations preserved as such. Bill Roule omitted because treasurer role alone did not establish personal investing; Borislava Karageorgieva held back pending more specific location evidence. Staff omitted; duplicated roster identities removed. Booth page incorrectly reuses Anjoo Rai-Marchant's LinkedIn link on Cindy Machles and intern cards, so those mismatched links were not used. 2 published emails, both third-party unverified, no phones. Dan Rosen excluded by exact-name dedupe against funded-founders Orion, regardless of possible namesake identity. Buehling address is historical, flagged. Gary Ritner's directory contact omitted because contact page did not name him beside the address. Fresh sibling dedupe and current funded-founders root CSV overlap checks completed before push. Repo total: 1,247 rows.
