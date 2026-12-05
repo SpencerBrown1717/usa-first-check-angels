@@ -1,6 +1,6 @@
 # usa-first-check-angels
 
-USA-wide angel investors (individuals, based anywhere in the US except the San Francisco Bay Area) who are listed as pre-seed angels. Private repo. 800 people from AngelMatch (parts 01-08) plus 424 from NFX Signal (parts 09-17, 19, 21, 23, 25), plus 18 from published angel lists (part 18), plus 47 from angel group leadership rosters (parts 20, 22, 24, 26). No outreach has been sent to anyone on this list.
+USA-wide angel investors (individuals, based anywhere in the US except the San Francisco Bay Area) who are listed as pre-seed angels. Public repo. 800 people from AngelMatch (parts 01-08) plus 424 from NFX Signal (parts 09-17, 19, 21, 23, 25), plus 18 from published angel lists (part 18), plus 47 from angel group leadership rosters (parts 20, 22, 24, 26). No outreach has been sent to anyone on this list.
 
 Bay Area people are excluded on purpose: they belong to `bay-area-first-check-angels`. This list is also deduped by LinkedIn slug and exact name against `angel-investors`, `early-investors-bay-area`, `early-investors-europe`, `early-investors-asia`, `lead-round-investors`, `funded-founders-orion` and `funded-founders-katmai`.
 
