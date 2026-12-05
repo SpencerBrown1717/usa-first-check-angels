@@ -1,6 +1,6 @@
 # usa-first-check-angels
 
-USA-wide angel investors (individuals, based anywhere in the US except the San Francisco Bay Area) who are listed as pre-seed angels. Private repo. 800 people from AngelMatch (parts 01-08) plus 362 from NFX Signal (parts 09-17, Dec 4). No outreach has been sent to anyone on this list.
+USA-wide angel investors (individuals, based anywhere in the US except the San Francisco Bay Area) who are listed as pre-seed angels. Private repo. 800 people from AngelMatch (parts 01-08) plus 362 from NFX Signal (parts 09-17, Dec 4), plus 18 from published angel lists (part 18, Dec 4). No outreach has been sent to anyone on this list.
 
 Bay Area people are excluded on purpose: they belong to `bay-area-first-check-angels`. This list is also deduped by LinkedIn slug and exact name against `angel-investors`, `early-investors-bay-area`, `early-investors-europe`, `early-investors-asia`, `lead-round-investors`, `funded-founders-orion` and `funded-founders-katmai`.
 
@@ -50,3 +50,6 @@ Same standard, from `nfx_shared/profiles_part008.jsonl` (480 profiles). 94 angel
 
 ## Part 17 (NFX Signal shared part 009, Dec 4)
 Same standard, from `nfx_shared/profiles_part009.jsonl` (480 profiles). 73 angel-tagged; drops: 34 no US-state location, 17 Bay Area, 4 no LinkedIn, 4 duplicate slug, 0 duplicate name. Net new: 14 rows (11 tier A, 3 tier B), ranks 1149-1162. Emails: 4 of 14 published (1 `email_verified_own_site`, 3 `email_third_party_unverified` with source URL). Phones: none published. Repo total: 1,162 rows.
+
+## Part 18 (published angel lists, Dec 4)
+First non-Signal batch under the widened-source directive. Sources: turbofund.io published angel lists for New York and Los Angeles (50 named angels). Drops: 12 no LinkedIn link on source page, 19 duplicate slug/name vs repo parts 01-17 and nfx_shared/dedupe lists, 1 funded-founders-orion overlap (Assaf Rappaport). Net new: 18 rows (all tier A; explicitly angel-listed by source), ranks 1163-1180. LinkedIn basis: link printed on the source list. Emails: 7 of 18 published (1 `email_verified_own_site`, 6 `email_third_party_unverified` with source URL). Phones: none published. Repo total: 1,180 rows.
