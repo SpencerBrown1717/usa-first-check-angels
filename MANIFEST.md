@@ -113,3 +113,6 @@ Source: https://arizonatechinvestors.com/arizona-tech-investors-announces-leader
 
 ## Part 43 (Goose Society of Texas members, Dec 6)
 Source: https://goosesocietyoftexas.com/members/ (28 named, no LinkedIn links). Net new: 6 rows, ranks 1545-1550, tier A by explicit angel-network membership. Many holds for missing/ambiguous LinkedIn identity (listed in README). Excluded: Gill (Bay Area), Ciocca (deceased). Dedupe: own parts 01-42, refreshed 7 sibling lists, funded-founders CSVs (0 hits). Emails: 0. Phones: 0. Repo total: 1,550 rows.
+
+## Part 44 (BRIDGE Angel Investors team page, Sarasota-Manatee FL, Dec 6)
+Source: https://www.bridgeangelinvestors.com/team. Net new: 25 rows, ranks 1551-1575, tier A by explicit angel-group board/member listing; identity = full name in LinkedIn title + local location. Many holds for missing city or ambiguous identity (see README). Staff excluded (4). Dedupe: own parts 01-43, refreshed 7 sibling lists, funded-founders CSVs. nfx part021 also checked: 0 net-new. Emails: not searched this run. Phones: 0. Repo total: 1,575 rows.
