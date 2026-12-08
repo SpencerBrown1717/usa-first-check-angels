@@ -116,3 +116,6 @@ Source: https://goosesocietyoftexas.com/members/ (28 named, no LinkedIn links). 
 
 ## Part 44 (BRIDGE Angel Investors team page, Sarasota-Manatee FL, Dec 6)
 Source: https://www.bridgeangelinvestors.com/team. Net new: 25 rows, ranks 1551-1575, tier A by explicit angel-group board/member listing; identity = full name in LinkedIn title + local location. Many holds for missing city or ambiguous identity (see README). Staff excluded (4). Dedupe: own parts 01-43, refreshed 7 sibling lists, funded-founders CSVs. nfx part021 also checked: 0 net-new. Emails: not searched this run. Phones: 0. Repo total: 1,575 rows.
+
+## Part 45 (Gulf South Angels board + New York Angels board, Dec 8)
+Sources: https://gulfsouthangels.org/meet-the-board/ and https://www.newyorkangels.com/managing-team-board. Net new: 15 rows, ranks 1576-1590, tier A by explicit angel-group board listing; identity = full name in LinkedIn title + roster-matching employer/role + local US location. Holds: 3 (Culotta, McMillan, Patton). Houston Angel Network (18) and most NYA names were already in the repo. nfx parts 022-024: 0 net-new. Dedupe: own parts 01-44, refreshed 7 sibling lists, funded-founders CSVs. Dec 8 email pass also run on the 25 BRIDGE rows (part 44 CSV updated, 9 emails). Repo total 1,590 rows.
